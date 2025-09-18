@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>University Tech Fest Portal</title>
+  <style>
+    body {font-family: Arial, sans-serif; margin: 0; padding: 0;}
+    .navbar {display: flex; justify-content: space-between; background: lightcoral; padding: 10px; color: white;}
+    .navbar ul {list-style: none; display: flex; gap: 15px; margin: 0; padding: 0;}
+    .navbar ul li a {color: white; text-decoration: none;}
+    .login-box input {margin: 0 5px;}
+    #banner {background: lightcoral; color: white; text-align: center; padding: 60px;}
+    .gallery {display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 20px;}
+    .gallery img {width: 200px; height: 150px; object-fit: cover;}
+    form {display: grid; gap: 10px; margin: 20px;}
+    fieldset {border: 1px solid #ccc; padding: 10px;}
+    progress {width: 100%;}
+  </style>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">TechFest</div>
+      <ul>
+        <li><a href="#banner">Home</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#intro">About</a></li>
+        <li><a href="#register">Register</a></li>
+      </ul>
+      <div class="login-box">
+        <input type="text" placeholder="Username">
+        <input type="password" placeholder="Password">
+        <button>Login</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Banner -->
+  <section id="banner">
+    <h1>Welcome to the University Tech Fest</h1>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <h2>Event Highlights</h2>
+    <div class="gallery">
+      <img src="imagestech.jpg" alt="Event 1">
+      <img src="images.jpg" alt="Event 2">
+    </div>
+  </section>
+
+  <!-- Introduction -->
+  <section id="intro">
+    <h2>About the Event</h2>
+    <p>Join us for a celebration of technology, innovation, and creativity at our annual Tech Fest!</p>
+  </section>
+
+  <!-- Registration Form -->
+  <section id="register">
+    <h2>Online Registration</h2>
+    <form action="/serverlogic" method="post" enctype="multipart/form-data">
+      
+      <fieldset>
+        <legend>Personal Details</legend>
+        <label>Name: <input type="text" name="name" required></label><br>
+        <label>Email: <input type="email" name="email" required></label><br>
+        <label>Phone: <input type="tel" name="phone" pattern="[0-9]{10}" required></label><br>
+        <label>Date of Birth: <input type="date" name="dob"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Event Choices</legend>
+        <label><input type="radio" name="event" value="coding" required> Coding</label>
+        <label><input type="radio" name="event" value="robotics"> Robotics</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Preferences</legend>
+        <label><input type="checkbox" name="pref" value="food"> Food Coupons</label>
+        <label><input type="checkbox" name="pref" value="workshop"> Workshop</label>
+        <label><input type="checkbox" name="pref" value="merch"> Merchandise</label>
+        <label><input type="checkbox" name="pref" value="cert"> Certificates</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Upload</legend>
+        <label>Upload Photo: <input type="file" name="photo" accept="image/*" required></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>More Info</legend>
+        <label>Department:
+          <select name="department" required>
+            <option value="">Select</option>
+            <option>CSE</option>
+            <option>ECE</option>
+            <option>EEE</option>
+            <option>ME</option>
+            <option>CIVIL</option>
+          </select>
+        </label><br>
+        <label>Comments:<br>
+          <textarea name="comments"></textarea>
+        </label>
+      </fieldset>
+
+      <progress id="formProgress" value="0" max="100"></progress><br><br>
+      <input type="submit" value="Submit">
+      <input type="reset" value="Reset">
+    </form>
+  </section>
+
+  <!-- Interactive Features -->
+  <section id="tools">
+    <h2>Interactive Tools</h2>
+
+    <!-- BMI Calculator -->
+    <div id="bmiCalc">
+      <h3>BMI Calculator</h3>
+      <input type="number" id="weight" placeholder="Weight (kg)">
+      <input type="number" id="height" placeholder="Height (m)">
+      <button onclick="calcBMI()">Calculate BMI</button>
+      <p id="bmiResult"></p>
+    </div>
+
+    <!-- Currency Converter -->
+    <div id="currencyConv">
+      <h3>Currency Converter (INR to USD)</h3>
+      <input type="number" id="inr" placeholder="INR">
+      <p>USD: <span id="usd"></span></p>
+    </div>
+  </section>
+
+  <script>
+    // BMI Calculator (plain JS)
+    function calcBMI() {
+      let weight = document.getElementById("weight").value;
+      let height = document.getElementById("height").value;
+      if (weight && height) {
+        let bmi = (weight / (height * height)).toFixed(2);
+        document.getElementById("bmiResult").innerText = "Your BMI: " + bmi;
+      }
+    }
+
+    // jQuery Currency Converter
+    $(document).ready(function() {
+      $("#inr").keyup(function() {
+        let inr = $(this).val();
+        let usdRate = 0.012; // Example rate
+        $("#usd").text((inr * usdRate).toFixed(2));
+      });
+    });
+
+    // Progress Bar Update
+    const form = document.querySelector("form");
+    const progress = document.getElementById("formProgress");
+
+    form.addEventListener("input", () => {
+      let filled = 0;
+      const inputs = form.querySelectorAll("input, select, textarea");
+      inputs.forEach(input => {
+        if ((input.type === "checkbox" || input.type === "radio") && input.checked) filled++;
+        else if (input.value) filled++;
+      });
+      progress.value = (filled / inputs.length) * 100;
+    });
+  </script>
+
+</body>
+</html>
